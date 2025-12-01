@@ -5,11 +5,13 @@ interface TodoListProps {
     todos: Todo[];
     onCompletedChange: (id: number, completed: boolean) => void;
     onDelete: (id: number) => void;
+    theme?: 'psychedelic' | 'light' | 'dark';
 }    
 export default function TodoList({ 
   todos,
   onCompletedChange,
-  onDelete  
+  onDelete,
+  theme = 'psychedelic'
 }: TodoListProps) {
   // Sort todos: incomplete first, then by id descending (without mutating original array)
   const todosSorted = [...todos].sort((a, b) => {
